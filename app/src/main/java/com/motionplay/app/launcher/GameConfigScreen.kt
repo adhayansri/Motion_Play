@@ -44,9 +44,13 @@ fun GameConfigScreen(
     val availableActions = remember(bubbleCount) {
         val bubbleActions = listOfNotNull(
             if (bubbleCount >= 1) TouchAction.TAP_BUBBLE_A else null,
+            if (bubbleCount >= 1) TouchAction.HOLD_BUBBLE_A else null,
             if (bubbleCount >= 2) TouchAction.TAP_BUBBLE_B else null,
+            if (bubbleCount >= 2) TouchAction.HOLD_BUBBLE_B else null,
             if (bubbleCount >= 3) TouchAction.TAP_BUBBLE_C else null,
-            if (bubbleCount >= 4) TouchAction.TAP_BUBBLE_D else null
+            if (bubbleCount >= 3) TouchAction.HOLD_BUBBLE_C else null,
+            if (bubbleCount >= 4) TouchAction.TAP_BUBBLE_D else null,
+            if (bubbleCount >= 4) TouchAction.HOLD_BUBBLE_D else null
         )
         baseActions + bubbleActions + TouchAction.DISABLED
     }

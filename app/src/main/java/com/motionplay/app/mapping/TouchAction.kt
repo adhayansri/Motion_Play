@@ -9,5 +9,9 @@ enum class TouchAction {
     TAP_BUBBLE_B,
     TAP_BUBBLE_C,
     TAP_BUBBLE_D,
+    HOLD_BUBBLE_A,
+    HOLD_BUBBLE_B,
+    HOLD_BUBBLE_C,
+    HOLD_BUBBLE_D,
     DISABLED
 }

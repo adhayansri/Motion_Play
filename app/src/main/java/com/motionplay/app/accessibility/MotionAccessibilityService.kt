@@ -47,6 +47,20 @@ class MotionAccessibilityService : AccessibilityService() {
                 false
             }
         }
+
+        fun sendHold(x: Float, y: Float, durationMs: Long): Boolean {
+            val gestureId = "HOLD-${UUID.randomUUID().toString().take(6)}"
+            return try {
+                Log.d(TAG, "[$gestureId] Gesture dispatch request: HOLD at ($x, $y) for ${durationMs}ms")
+                serviceInstance?.performHold(x, y, durationMs, gestureId) ?: run {
+                    Log.w(TAG, "[$gestureId] Gesture dispatch failed: serviceInstance is null")
+                    false
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "[$gestureId] Exception during sendHold at ($x, $y)", e)
+                false
+            }
+        }
     }
 
     override fun onCreate() {
@@ -190,7 +204,6 @@ class MotionAccessibilityService : AccessibilityService() {
                 return false
             }
 
-            // Provide non-zero stroke distance for reliable touch dispatching
             val path = Path().apply {
                 moveTo(x, y)
                 lineTo(x + 1f, y + 1f)
@@ -224,6 +237,50 @@ class MotionAccessibilityService : AccessibilityService() {
             )
         } catch (e: Exception) {
             Log.e(TAG, "[$gestureId] Exception in performTap at ($x, $y)", e)
+            return false
+        }
+    }
+
+    fun performHold(x: Float, y: Float, durationMs: Long, gestureId: String): Boolean {
+        try {
+            if (x < 0f || y < 0f) {
+                Log.e(TAG, "[$gestureId] Invalid hold coordinates: x=$x, y=$y")
+                return false
+            }
+
+            val path = Path().apply {
+                moveTo(x, y)
+                lineTo(x + 1f, y + 1f)
+            }
+
+            val gesture = GestureDescription.Builder()
+                .addStroke(
+                    GestureDescription.StrokeDescription(
+                        path,
+                        0,
+                        durationMs
+                    )
+                )
+                .build()
+
+            Log.d(TAG, "[$gestureId] Dispatching hold gesture at ($x, $y) for ${durationMs}ms via AccessibilityService API")
+            return dispatchGesture(
+                gesture,
+                object : GestureResultCallback() {
+                    override fun onCompleted(gestureDescription: GestureDescription?) {
+                        super.onCompleted(gestureDescription)
+                        Log.d(TAG, "[$gestureId] Gesture dispatch success: HOLD at ($x, $y) completed")
+                    }
+
+                    override fun onCancelled(gestureDescription: GestureDescription?) {
+                        super.onCancelled(gestureDescription)
+                        Log.w(TAG, "[$gestureId] Gesture dispatch failure/cancellation: HOLD at ($x, $y) cancelled")
+                    }
+                },
+                null
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "[$gestureId] Exception in performHold at ($x, $y)", e)
             return false
         }
     }

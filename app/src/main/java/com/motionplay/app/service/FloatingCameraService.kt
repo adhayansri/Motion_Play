@@ -734,6 +734,26 @@ class FloatingCameraService : Service(), LifecycleOwner {
                                                 MotionAccessibilityService.sendTap(coords.first * screenWidth, coords.second * screenHeight)
                                                 flashBubble('D')
                                             }
+                                            TouchAction.HOLD_BUBBLE_A -> {
+                                                val coords = gamePreferences.getBubbleCoords(currentGameId, 'A')
+                                                MotionAccessibilityService.sendHold(coords.first * screenWidth, coords.second * screenHeight, 1000L)
+                                                flashBubble('A')
+                                            }
+                                            TouchAction.HOLD_BUBBLE_B -> {
+                                                val coords = gamePreferences.getBubbleCoords(currentGameId, 'B')
+                                                MotionAccessibilityService.sendHold(coords.first * screenWidth, coords.second * screenHeight, 1000L)
+                                                flashBubble('B')
+                                            }
+                                            TouchAction.HOLD_BUBBLE_C -> {
+                                                val coords = gamePreferences.getBubbleCoords(currentGameId, 'C')
+                                                MotionAccessibilityService.sendHold(coords.first * screenWidth, coords.second * screenHeight, 1000L)
+                                                flashBubble('C')
+                                            }
+                                            TouchAction.HOLD_BUBBLE_D -> {
+                                                val coords = gamePreferences.getBubbleCoords(currentGameId, 'D')
+                                                MotionAccessibilityService.sendHold(coords.first * screenWidth, coords.second * screenHeight, 1000L)
+                                                flashBubble('D')
+                                            }
                                             TouchAction.DISABLED -> {}
                                         }
 
@@ -746,6 +766,10 @@ class FloatingCameraService : Service(), LifecycleOwner {
                                             TouchAction.TAP_BUBBLE_B -> "B"
                                             TouchAction.TAP_BUBBLE_C -> "C"
                                             TouchAction.TAP_BUBBLE_D -> "D"
+                                            TouchAction.HOLD_BUBBLE_A -> "HOLD A"
+                                            TouchAction.HOLD_BUBBLE_B -> "HOLD B"
+                                            TouchAction.HOLD_BUBBLE_C -> "HOLD C"
+                                            TouchAction.HOLD_BUBBLE_D -> "HOLD D"
                                             TouchAction.DISABLED -> "•"
                                         }
 
